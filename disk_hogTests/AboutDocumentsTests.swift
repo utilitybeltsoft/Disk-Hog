@@ -23,8 +23,18 @@ struct AboutDocumentsTests {
         #expect(AboutDocuments.sourceURL(from: release)?.absoluteString == release)
     }
 
+    @Test func testHostUsesItsOwnNameThroughoutTheAppBundle() {
+        let app = Bundle.main
+        let name = "Disk Hog Test Host"
+        #expect(app.bundleIdentifier == "software.utilitybelt.diskhog.testhost")
+        #expect(app.bundleURL.lastPathComponent == "\(name).app")
+        #expect(app.executableURL?.lastPathComponent == name)
+        for key in ["CFBundleName", "CFBundleDisplayName", "CFBundleExecutable"] {
+            #expect(app.object(forInfoDictionaryKey: key) as? String == name)
+        }
+    }
+
     @Test func builtAppIncludesReleaseMetadata() throws {
-        #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String == "Disk Hog")
         #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String == "1.0.1")
         #expect(AboutDocuments.sourceURL() != nil)
         let url = try #require(Bundle.main.url(forResource: "BuildRevision", withExtension: "txt"))

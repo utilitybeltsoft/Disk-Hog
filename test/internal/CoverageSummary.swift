@@ -18,7 +18,8 @@ func percent(_ covered: Int, _ total: Int) -> String {
 }
 do {
     let report = try JSONDecoder().decode(CoverageReport.self, from: FileHandle.standardInput.readDataToEndOfFile())
-    guard let app = report.targets.first(where: { $0.name == "disk_hog.app" }) else {
+    // xccov uses the project product reference even when Testing changes the filename.
+    guard let app = report.targets.first(where: { $0.name == "Disk Hog.app" }) else {
         throw NSError(domain: "CoverageSummary", code: 1,
                       userInfo: [NSLocalizedDescriptionKey: "No Disk Hog app coverage found in this run."])
     }

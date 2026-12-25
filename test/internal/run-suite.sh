@@ -38,7 +38,7 @@ xcodebuild build-for-testing -quiet \
   -derivedDataPath "$derived_data" -enableCodeCoverage "$coverage" \
   "${filter[@]}" CODE_SIGNING_ALLOWED=YES
 
-test_app="$derived_data/Build/Products/Testing/disk_hog.app"
+test_app="$derived_data/Build/Products/Testing/Disk Hog Test Host.app"
 runner="$derived_data/Build/Products/Testing/disk_hogUITests-Runner.app"
 bundle_id="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$test_app/Contents/Info.plist")"
 if [[ "$bundle_id" != software.utilitybelt.diskhog.testhost ]]; then

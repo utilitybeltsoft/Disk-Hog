@@ -108,11 +108,17 @@ only on their own fixtures. These cover POSIX permission failures, not macOS
 Full Disk Access. Protected-location scans of the installed app still need a
 separate integration test with an explicitly chosen safe location.
 
-| Build | App bundle identifier |
-| --- | --- |
-| Testing | software.utilitybelt.diskhog.testhost |
-| Debug (ordinary development) | software.utilitybelt.diskhog.development |
-| Release / local installation | software.utilitybelt.diskhog |
+| Build | App and executable name | App bundle identifier |
+| --- | --- | --- |
+| Testing | Disk Hog Test Host | software.utilitybelt.diskhog.testhost |
+| Debug (ordinary development) | Disk Hog Development | software.utilitybelt.diskhog.development |
+| Release / local installation | Disk Hog | software.utilitybelt.diskhog |
+
+Older builds may appear as `disk_hog` in Full Disk Access. Control-click the
+entry and choose **Show in Finder** to identify the copy. For a release test,
+check that it points to `/Applications/Disk Hog.app`. An app under Xcode's
+DerivedData folder may have a different signing identity or bundle identifier.
+To inspect a copy, run `plutil -extract CFBundleIdentifier raw -o - "/path/to/App.app/Contents/Info.plist"`.
 
 The local installer explicitly selects the production identity, verifies
 Apple signing from our development team, and checks that the replacement

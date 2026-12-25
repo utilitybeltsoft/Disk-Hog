@@ -58,17 +58,25 @@ xcodebuild build -project "$src/disk_hog.xcodeproj" -scheme disk_hog \
     CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO OTHER_CODE_SIGN_FLAGS=--timestamp \
     DISKHOG_SOURCE_URL="$source_url" > "$work_dir/build.log" 2>&1
 mkdir -p "$staging/Documentation"
-ditto "$work_dir/build/Build/Products/Release/disk_hog.app" "$app"
+products="$work_dir/build/Build/Products/Release"
+executable="Disk Hog"
+# The original v1.0.0 and v1.0.1 tags built a differently named product.
+if [[ ! -d "$products/$executable.app" && ( "$version" == 1.0.0 || "$version" == 1.0.1 ) ]]; then
+    executable=disk_hog
+fi
+ditto "$products/$executable.app" "$app"
 ln -sfn /Applications "$staging/Applications"
 
 stage="validating app metadata and signing"
-python3 - "$app" "$version" "$revision" "$source_url" <<'PY'
+python3 - "$app" "$version" "$revision" "$source_url" "$executable" <<'PY'
 import pathlib, plistlib, sys
-app, version, revision, source_url = sys.argv[1:]
+app, version, revision, source_url, executable = sys.argv[1:]
 app = pathlib.Path(app)
 info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
 for key, expected in {
     'CFBundleName': 'Disk Hog',
+    'CFBundleDisplayName': 'Disk Hog',
+    'CFBundleExecutable': executable,
     'CFBundleIdentifier': 'software.utilitybelt.diskhog',
     'CFBundleShortVersionString': version,
     'DiskHogSourceURL': source_url,
@@ -81,7 +89,7 @@ for name in ['COPYING', 'THIRD-PARTY-NOTICES.txt', 'TreeMapView-1.0-readme.rtf',
     if not (app / 'Contents/Resources' / name).is_file():
         raise SystemExit(f'Missing bundled notice: {name}')
 PY
-lipo "$app/Contents/MacOS/disk_hog" -verify_arch x86_64 arm64
+lipo "$app/Contents/MacOS/$executable" -verify_arch x86_64 arm64
 codesign --verify --deep --strict "$app"
 codesign --verify -R '=anchor apple generic and certificate leaf[subject.OU] = "YC7DSJ848Y"' "$app"
 # Catch distribution-signing mistakes before uploading to Apple.

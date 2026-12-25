@@ -31,7 +31,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		51CD97022FF09A6500A37403 /* disk_hog.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = disk_hog.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		51CD97022FF09A6500A37403 /* Disk Hog.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Disk Hog.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		51CD970F2FF09A6800A37403 /* disk_hogTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = disk_hogTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		51CD97192FF09A6800A37403 /* disk_hogUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = disk_hogUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0B0C0D0E0F0000000000001 /* COPYING */ = {isa = PBXFileReference; lastKnownFileType = text; path = COPYING; sourceTree = "<group>"; };
@@ -100,7 +100,7 @@
 		51CD97032FF09A6500A37403 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				51CD97022FF09A6500A37403 /* disk_hog.app */,
+				51CD97022FF09A6500A37403 /* Disk Hog.app */,
 				51CD970F2FF09A6800A37403 /* disk_hogTests.xctest */,
 				51CD97192FF09A6800A37403 /* disk_hogUITests.xctest */,
 			);
@@ -129,8 +129,8 @@
 			name = disk_hog;
 			packageProductDependencies = (
 			);
-			productName = disk_hog;
-			productReference = 51CD97022FF09A6500A37403 /* disk_hog.app */;
+			productName = "Disk Hog";
+			productReference = 51CD97022FF09A6500A37403 /* Disk Hog.app */;
 			productType = "com.apple.product-type.application";
 		};
 		51CD970E2FF09A6800A37403 /* disk_hogTests */ = {
@@ -344,6 +344,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = YC7DSJ848Y;
+				DISKHOG_PRODUCT_NAME = "Disk Hog Development";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -409,6 +410,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = YC7DSJ848Y;
 				ENABLE_NS_ASSERTIONS = NO;
+				DISKHOG_PRODUCT_NAME = "Disk Hog";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
@@ -445,7 +447,6 @@
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_KEY_CFBundleDisplayName = "Disk Hog Development";
 				INFOPLIST_FILE = AppInfo.plist;
 				DISKHOG_SOURCE_URL = "https://github.com/utilitybeltsoft/Disk-Hog";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
@@ -458,7 +459,8 @@
 				MARKETING_VERSION = 1.0.1;
 				"OTHER_SWIFT_FLAGS[arch=*]" = "-DSCAN_PERFORMANCE_PROFILING -DFILE_MATCHING_DIAGNOSTICS";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(DISKHOG_APP_BUNDLE_IDENTIFIER)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = disk_hog;
+				PRODUCT_NAME = "$(DISKHOG_PRODUCT_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -486,7 +488,6 @@
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_KEY_CFBundleDisplayName = "Disk Hog";
 				INFOPLIST_FILE = AppInfo.plist;
 				DISKHOG_SOURCE_URL = "https://github.com/utilitybeltsoft/Disk-Hog";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
@@ -498,7 +499,8 @@
 				MACOSX_DEPLOYMENT_TARGET = 14.6;
 				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(DISKHOG_APP_BUNDLE_IDENTIFIER)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = disk_hog;
+				PRODUCT_NAME = "$(DISKHOG_PRODUCT_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -527,7 +529,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/disk_hog.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/disk_hog";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/$(DISKHOG_PRODUCT_NAME).app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/$(DISKHOG_PRODUCT_NAME)";
 			};
 			name = Debug;
 		};
@@ -549,7 +551,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/disk_hog.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/disk_hog";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/$(DISKHOG_PRODUCT_NAME).app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/$(DISKHOG_PRODUCT_NAME)";
 			};
 			name = Release;
 		};
@@ -629,6 +631,7 @@
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = YC7DSJ848Y;
+				DISKHOG_PRODUCT_NAME = "Disk Hog Test Host";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -674,7 +677,6 @@
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_KEY_CFBundleDisplayName = "Disk Hog Test Host";
 				INFOPLIST_FILE = AppInfo.plist;
 				DISKHOG_SOURCE_URL = "https://github.com/utilitybeltsoft/Disk-Hog";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
@@ -687,7 +689,8 @@
 				MARKETING_VERSION = 1.0.1;
 				"OTHER_SWIFT_FLAGS[arch=*]" = "-DSCAN_PERFORMANCE_PROFILING -DFILE_MATCHING_DIAGNOSTICS";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(DISKHOG_APP_BUNDLE_IDENTIFIER)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = disk_hog;
+				PRODUCT_NAME = "$(DISKHOG_PRODUCT_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -716,7 +719,7 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/disk_hog.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/disk_hog";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/$(DISKHOG_PRODUCT_NAME).app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/$(DISKHOG_PRODUCT_NAME)";
 			};
 			name = Testing;
 		};

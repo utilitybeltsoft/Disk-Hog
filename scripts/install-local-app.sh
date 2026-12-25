@@ -18,14 +18,12 @@ case "$configuration" in
     *) echo "Only Debug or Release may be installed as Disk Hog." >&2; exit 1 ;;
 esac
 derived_data_path="${DERIVED_DATA_PATH:-/private/tmp/disk-hog-local-install}"
-# The Xcode target still builds as `disk_hog.app`, but the user-facing installed
-# app must use the product name "Disk Hog.app".
-build_app_name="disk_hog.app"
 installed_app_name="Disk Hog.app"
-build_app_path="$derived_data_path/Build/Products/$configuration/$build_app_name"
+build_app_path="$derived_data_path/Build/Products/$configuration/$installed_app_name"
 install_path="/Applications/$installed_app_name"
 
-if pgrep -x "disk_hog" >/dev/null 2>&1; then
+# Older installed versions still run as disk_hog.
+if pgrep -x 'Disk Hog|disk_hog' >/dev/null 2>&1; then
     echo "Disk Hog is running. Quit it, then run this script again." >&2
     exit 1
 fi
@@ -40,7 +38,7 @@ xcodebuild build \
     -destination 'platform=macOS' \
     -derivedDataPath "$derived_data_path" \
     DISKHOG_APP_BUNDLE_IDENTIFIER=software.utilitybelt.diskhog \
-    INFOPLIST_KEY_CFBundleDisplayName="Disk Hog"
+    DISKHOG_PRODUCT_NAME="Disk Hog"
 
 if [[ ! -d "$build_app_path" ]]; then
     echo "Build completed but the expected app bundle was not found: $build_app_path" >&2
@@ -50,15 +48,20 @@ fi
 stage="validating the built app"
 # Check the generated app, not just Xcode's build settings: arbitrary
 # INFOPLIST_KEY settings are not necessarily emitted into the bundle.
-built_name="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleName' "$build_app_path/Contents/Info.plist")"
+for key in CFBundleName CFBundleDisplayName CFBundleExecutable; do
+    if [[ "$(/usr/libexec/PlistBuddy -c "Print :$key" "$build_app_path/Contents/Info.plist")" != "Disk Hog" ]]; then
+        echo "Unexpected $key; refusing installation." >&2
+        exit 1
+    fi
+done
 source_url="$(/usr/libexec/PlistBuddy -c 'Print :DiskHogSourceURL' "$build_app_path/Contents/Info.plist")"
-if [[ "$built_name" != "Disk Hog" || "$source_url" != https://* ]]; then
-    echo "Built app has unexpected name or source metadata; refusing installation." >&2
+if [[ "$source_url" != https://* ]]; then
+    echo "Built app has unexpected source metadata; refusing installation." >&2
     exit 1
 fi
 built_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$build_app_path/Contents/Info.plist")"
 built_revision="$(cat "$build_app_path/Contents/Resources/BuildRevision.txt")"
-echo "Verified app name: $built_name"
+echo "Verified app name: $installed_app_name"
 echo "Version: $built_version; revision: $built_revision"
 echo "Source URL: $source_url"
 
